@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flightline | U.S. Drone Flight Planner</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="brand"><span aria-hidden="true">✦</span> Flightline</div><a href="https://www.faa.gov/uas/getting_started/where_can_i_fly">FAA flight resources ↗</a></header>
+<main>
+<section class="intro"><p class="eyebrow">U.S. DRONE FLIGHT PLANNER</p><h1>Plan your drone flight</h1><p>Set your flight area and aircraft details to find your next steps before takeoff.</p></section>
+<div class="workspace">
+<section class="panel area" aria-labelledby="area-heading">
+<div class="panel-title"><h2 id="area-heading">Flight area</h2><p>Upload a boundary or draw it on the map.</p></div>
+<div id="map" aria-label="Flight area map"></div>
+<div class="area-controls">
+<label class="button secondary" for="upload">Upload GeoJSON</label><input id="upload" class="file-input" type="file" accept=".geojson,.json,application/geo+json,application/json">
+<button type="button" class="secondary" id="draw" disabled>Draw area</button>
+<button type="button" class="secondary" id="clear" disabled>Clear</button>
+</div>
+<p id="area-status" class="area-status" role="status">No flight area selected. Use a WGS 84 Polygon or MultiPolygon.</p>
+</section>
+<form class="panel mission" id="mission">
+<div class="panel-title"><h2>Flight details</h2><p>Use the aircraft’s takeoff weight, including accessories and payload.</p></div>
+<div class="fields">
+<label>Flight purpose<select name="purpose" required><option value="">Choose a purpose</option><option value="recreation">Purely recreational</option><option value="part107">Work or other non-recreational purpose (Part 107)</option></select></label>
+<label>Drone make and model<input name="model" required maxlength="100" placeholder="e.g. DJI Mini 4 Pro"></label>
+<div class="split"><label>Takeoff weight (g)<input name="weight" type="number" min="1" step="any" required placeholder="249"></label><label>Max altitude (ft AGL)<input name="altitude" type="number" min="1" step="1" required placeholder="120"></label></div>
+<label class="checkbox"><input name="registered" type="checkbox"> The aircraft is already FAA-registered</label>
+<p class="hint">Standard visual-line-of-sight flights. Special operations may require additional review.</p>
+<button class="primary" type="submit">Build flight checklist <span aria-hidden="true">→</span></button>
+<p id="form-status" role="status"></p>
+</div>
+</form>
+</div>
+<section id="results" class="panel" hidden aria-labelledby="result-heading">
+<div class="panel-title"><h2 id="result-heading" tabindex="-1">Flight checklist</h2><p id="flight-summary"></p></div>
+<div class="result-content"><p id="screening"></p><ol id="checklist"></ol></div>
+</section>
+</main>
+<footer>Flight planning aid · Verify current restrictions and obtain any required approvals before takeoff.</footer>
+</body>
+</html>
